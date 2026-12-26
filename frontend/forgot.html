@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forgot Password – PlagX</title>
+  <link rel="stylesheet" href="login.css" />
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+    import { getAuth } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAbvVgUW6H3sJBY3Sng7JSCzyBFN1PxrnQ",
+      authDomain: "login-98c26.firebaseapp.com",
+      projectId: "login-98c26",
+      storageBucket: "login-98c26.firebasestorage.app",
+      messagingSenderId: "199892612420",
+      appId: "1:199892612420:web:db0aeb5bd145f335955311"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    window.auth = getAuth(app);
+  </script>
+</head>
+
+<body class="forgot-page">
+
+<div class="login-wrapper">
+
+  <!-- LEFT PANEL -->
+  <section class="info-panel">
+    <div class="forgot-brand">
+      <span class="brand-mark">P</span>
+      <span>PlagX</span>
+    </div>
+
+    <div class="forgot-info">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        YOUR DOCUMENT CHECKING WORKSPACE
+      </div>
+
+      <h1>
+        Make your writing
+        <span class="script-line">truly original.</span>
+      </h1>
+
+      <ul class="benefit-list">
+        <li>
+          <i class="benefit-icon cyan">✓</i>
+          <div>
+            <strong>Turnitin Similarity Reports</strong>
+            <span>Review matching sources and similarity results.</span>
+          </div>
+        </li>
+
+        <li>
+          <i class="benefit-icon violet">✓</i>
+          <div>
+            <strong>AI Detection</strong>
+            <span>Understand AI-writing indicators in your documents.</span>
+          </div>
+        </li>
+
+        <li>
+          <i class="benefit-icon green">✓</i>
+          <div>
+            <strong>Private & Secure</strong>
+            <span>Your documents and reports stay confidential.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="testimonial">
+      <div class="testimonial-rule"></div>
+      <div class="trust-stars">★★★★★</div>
+      <p>Your document checking workspace, all in one place.</p>
+      <span class="testimonial-meta">PLAGX DOCUMENT CHECKING WORKSPACE</span>
+    </div>
+  </section>
+
+  <!-- RIGHT PANEL -->
+  <section class="form-panel forgot-form-panel">
+
+    <div class="forgot-card">
+
+      <div class="forgot-heading">
+        <h2>Forgot your password?</h2>
+        <p class="desc">
+          No worries. Enter your registered email address and
+          we'll send you a secure password reset link.
+        </p>
+      </div>
+
+      <form id="forgotForm">
+
+        <label for="email">EMAIL ADDRESS</label>
+
+        <input
+          id="email"
+          type="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        />
+
+        <button
+          id="resetButton"
+          class="login-btn"
+          type="submit">
+          Send Reset Link
+        </button>
+
+      </form>
+
+      <p id="message" class="forgot-message" aria-live="polite"></p>
+
+      <div class="forgot-back">
+        Remember your password?
+        <a href="/login.html">Back to login</a>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<script type="module">
+  import {
+    sendPasswordResetEmail
+  } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+  const form = document.getElementById("forgotForm");
+  const emailInput = document.getElementById("email");
+  const message = document.getElementById("message");
+  const resetButton = document.getElementById("resetButton");
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    message.textContent = "";
+
+    const email = emailInput.value.trim().toLowerCase();
+
+    if (!email) {
+      message.className = "forgot-message error";
+      message.textContent = "Please enter your email address.";
+      return;
+    }
+
+    if (!window.auth) {
+      message.className = "forgot-message error";
+      message.textContent =
+        "Authentication service is unavailable. Please refresh the page.";
+      return;
+    }
+
+    resetButton.disabled = true;
+    resetButton.textContent = "Sending...";
+
+    try {
+      await sendPasswordResetEmail(window.auth, email);
+
+      message.className = "forgot-message success";
+      message.textContent =
+        "Reset link sent. Please check your email inbox.";
+
+      emailInput.value = "";
+
+    } catch (error) {
+      console.error("Password reset error:", error);
+
+      message.className = "forgot-message error";
+
+      if (error.code === "auth/user-not-found") {
+        message.textContent = "No account found with this email.";
+      } else if (error.code === "auth/invalid-email") {
+        message.textContent = "Please enter a valid email address.";
+      } else if (error.code === "auth/too-many-requests") {
+        message.textContent = "Too many requests. Please try again later.";
+      } else {
+        message.textContent =
+          "Unable to send reset email. Please try again.";
+      }
+
+    } finally {
+      resetButton.disabled = false;
+      resetButton.textContent = "Send Reset Link";
+    }
+  });
+</script>
+
+</body>
+</html>

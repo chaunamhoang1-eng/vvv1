@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090d">
+
+  <title>PlagX Dashboard</title>
+
+  <link rel="stylesheet" href="/dashboard1.css">
+  <script type="module" src="/dashboard1.js"></script>
+</head>
+
+<body>
+
+  <!-- ================= HEADER ================= -->
+
+  <header class="topbar">
+
+    <!-- BRAND -->
+    <a class="brand" href="/dashboard1.html">
+      <span class="brand-mark">P</span>
+      <span class="brand-name">plagx</span>
+      <span class="brand-muted">detector</span>
+    </a>
+
+    <!-- MAIN NAVIGATION -->
+    <nav class="topnav" aria-label="Main navigation">
+
+      <a class="nav-icon active"
+         href="/dashboard1.html"
+         title="Dashboard"
+         aria-label="Dashboard">
+        ⌂
+      </a>
+
+      <a class="nav-icon turnitin-icon"
+         href="/dashboard.html"
+         title="Turnitin Reports"
+         aria-label="Turnitin Reports">
+        ↗
+      </a>
+
+      <a class="nav-icon humanizer-icon"
+         href="/humanize"
+         title="Humanizer"
+         aria-label="Humanizer">
+        <span class="humanizer-orb">✦</span>
+      </a>
+
+      <a class="nav-icon"
+         href="/purchase-history.html"
+         title="Purchase History"
+         aria-label="Purchase History">
+        ◷
+      </a>
+
+      <a class="nav-icon"
+         href="/referrals.html"
+         title="Refer & Earn"
+         aria-label="Refer and Earn">
+        ♧
+      </a>
+
+    </nav>
+
+    <!-- RIGHT ACTIONS -->
+    <div class="top-actions">
+
+      <span class="mobile-plan-badge">BASIC</span>
+
+      <button
+        class="mobile-menu-button"
+        id="mobileMenuButton"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileNavigation">
+        <span class="hamburger-lines" aria-hidden="true">☰</span>
+      </button>
+
+      <a class="small-action"
+         href="/purchase-history.html"
+         title="Purchase history"
+         aria-label="Purchase history">
+        ◷
+      </a>
+
+      <!-- ================= LANGUAGE SELECTOR ================= -->
+
+<!-- CUSTOM LANGUAGE SELECTOR -->
+<span id="languagePickerHome" aria-hidden="true"></span>
+<div class="language-picker" id="languagePicker">
+
+  <button
+    type="button"
+    class="language-trigger"
+    id="languageTrigger"
+    aria-expanded="false"
+    aria-controls="languageMenu">
+
+    <span class="language-globe">◎</span>
+    <span id="selectedLanguage">US English</span>
+    <span class="language-chevron">⌄</span>
+
+  </button>
+
+  <div class="language-menu" id="languageMenu" hidden>
+
+    <button type="button" data-lang="en">
+      <span class="lang-code">US</span>
+      <span>English</span>
+      <span class="lang-check"></span>
+    </button>
+
+    <button type="button" data-lang="es">
+      <span class="lang-code">ES</span>
+      <span>Español</span>
+      <span class="lang-check"></span>
+    </button>
+
+    <button type="button" data-lang="fr">
+      <span class="lang-code">FR</span>
+      <span>Français</span>
+      <span class="lang-check"></span>
+    </button>
+
+    <button type="button" data-lang="de">
+      <span class="lang-code">DE</span>
+      <span>Deutsch</span>
+      <span class="lang-check"></span>
+    </button>
+
+    <button type="button" data-lang="pt">
+      <span class="lang-code">BR</span>
+      <span>Português</span>
+      <span class="lang-check"></span>
+    </button>
+
+    <button type="button" data-lang="zh-CN">
+      <span class="lang-code">CN</span>
+      <span>简体中文</span>
+      <span class="lang-check"></span>
+    </button>
+
+    <button type="button" data-lang="zh-TW">
+      <span class="lang-code">TW</span>
+      <span>繁體中文</span>
+      <span class="lang-check"></span>
+    </button>
+
+    <button type="button" data-lang="hi">
+      <span class="lang-code">IN</span>
+      <span>हिन्दी</span>
+      <span class="lang-check"></span>
+    </button>
+
+    <button type="button" data-lang="it">
+      <span class="lang-code">IT</span>
+      <span>Italiano</span>
+      <span class="lang-check"></span>
+    </button>
+
+    <button type="button" data-lang="ja">
+      <span class="lang-code">JA</span>
+      <span>日本語</span>
+      <span class="lang-check"></span>
+    </button>
+
+    <button type="button" data-lang="ko">
+      <span class="lang-code">KO</span>
+      <span>한국어</span>
+      <span class="lang-check"></span>
+    </button>
+
+    <button type="button" data-lang="ru">
+      <span class="lang-code">RU</span>
+      <span>Русский</span>
+      <span class="lang-check"></span>
+    </button>
+
+    <button type="button" data-lang="ar">
+      <span class="lang-code">AR</span>
+      <span>العربية</span>
+      <span class="lang-check"></span>
+    </button>
+
+    <button type="button" data-lang="nl">
+      <span class="lang-code">NL</span>
+      <span>Nederlands</span>
+      <span class="lang-check"></span>
+    </button>
+
+    <button type="button" data-lang="tr">
+      <span class="lang-code">TR</span>
+      <span>Türkçe</span>
+      <span class="lang-check"></span>
+    </button>
+
+    <button type="button" data-lang="bn">
+      <span class="lang-code">BD</span>
+      <span>বাংলা</span>
+      <span class="lang-check"></span>
+    </button>
+
+  </div>
+
+  <!-- Keep this select for existing dashboard1.js -->
+  <select id="languageSelect" hidden aria-hidden="true" tabindex="-1">
+    <option value="en">English</option>
+    <option value="hi">Hindi</option>
+    <option value="es">Spanish</option>
+    <option value="fr">French</option>
+    <option value="de">German</option>
+    <option value="pt">Portuguese</option>
+    <option value="zh-CN">Chinese Simplified</option>
+    <option value="zh-TW">Chinese Traditional</option>
+    <option value="it">Italian</option>
+    <option value="ja">Japanese</option>
+    <option value="ko">Korean</option>
+    <option value="ru">Russian</option>
+    <option value="ar">Arabic</option>
+    <option value="nl">Dutch</option>
+    <option value="tr">Turkish</option>
+    <option value="bn">Bengali</option>
+  </select>
+
+</div>
+
+      <!-- ================= PROFILE ================= -->
+
+      <div class="nav-profile" id="navProfile">
+
+        <!-- PROFILE AVATAR BUTTON -->
+        <button
+          class="avatar profile-trigger"
+          id="profileTrigger"
+          type="button"
+          title="My Account"
+          aria-label="Open profile menu"
+          aria-expanded="false"
+          aria-controls="profileDropdown">
+
+          <span id="profileAvatar">U</span>
+
+        </button>
+
+        <!-- PROFILE DROPDOWN -->
+        <div
+          class="profile-dropdown"
+          id="profileDropdown"
+          hidden>
+
+          <!-- USER INFORMATION -->
+          <div class="profile-user-info">
+
+            <div
+              class="profile-dropdown-avatar"
+              id="dropdownAvatar">
+              U
+            </div>
+
+            <div class="profile-user-details">
+
+              <strong id="profileName">
+                My Account
+              </strong>
+
+              <span id="profileEmail">
+                Loading email...
+              </span>
+
+              <span class="profile-plan">
+                STUDY PASS+
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="profile-divider"></div>
+
+          <!-- PROFILE MENU -->
+          <div class="profile-menu">
+
+            <!-- RESELLER -->
+            <a href="/reseller.html"
+               class="profile-menu-item">
+
+              <span class="profile-menu-icon">♙</span>
+              <span>Reseller</span>
+
+            </a>
+
+            <!-- WHAT'S NEW -->
+            <a href="/whats-new.html"
+               class="profile-menu-item">
+
+              <span class="profile-menu-icon">✧</span>
+              <span>What's new</span>
+
+            </a>
+
+            <!-- SYSTEM STATUS -->
+            <a href="/status.html"
+               class="profile-menu-item">
+
+              <span class="profile-menu-icon">⌁</span>
+              <span>System status</span>
+
+              <span
+                class="status-indicator"
+                title="Operational">
+              </span>
+
+            </a>
+
+            <!-- DEVELOPER API -->
+            <a href="/developer-api.html"
+               class="profile-menu-item">
+
+              <span class="profile-menu-icon">&lt;/&gt;</span>
+              <span>Developer API</span>
+
+            </a>
+
+            <!-- CONTACT SUPPORT -->
+            <a href="mailto:support@plagxdetector.com"
+               class="profile-menu-item">
+
+              <span class="profile-menu-icon">◎</span>
+              <span>Contact support</span>
+
+            </a>
+
+          </div>
+
+          <div class="profile-divider"></div>
+
+          <!-- SIGN OUT -->
+          <button
+            class="profile-logout"
+            id="profileLogout"
+            type="button">
+
+            <span class="profile-menu-icon">⇥</span>
+            <span>Sign Out</span>
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- ================= MOBILE NAVIGATION DRAWER ================= -->
+  <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" hidden></div>
+
+  <aside
+    class="mobile-navigation"
+    id="mobileNavigation"
+    aria-label="Mobile navigation"
+    aria-hidden="true">
+
+    <div class="mobile-navigation-header">
+      <a class="brand" href="/dashboard1.html" aria-label="PlagX dashboard">
+        <span class="brand-mark">P</span>
+      </a>
+
+      <span class="mobile-plan-badge">BASIC</span>
+
+      <div class="mobile-language-container" id="mobileLanguageContainer"></div>
+
+      <button
+        class="mobile-drawer-close"
+        id="mobileDrawerClose"
+        type="button"
+        aria-label="Close navigation menu">×</button>
+    </div>
+
+    <nav class="mobile-navigation-links">
+      <a class="mobile-navigation-item active" href="/dashboard1.html">
+        <span class="drawer-icon">⌂</span><span>Dashboard</span>
+      </a>
+      <a class="mobile-navigation-item" href="/dashboard.html">
+        <span class="drawer-icon turnitin-drawer-icon">↗</span><span>Turnitin</span>
+      </a>
+      <a class="mobile-navigation-item" href="/humanize">
+        <span class="drawer-icon humanizer-drawer-icon">✦</span><span>Humanizer</span>
+      </a>
+      <a class="mobile-navigation-item" href="/purchase-history.html">
+        <span class="drawer-icon">🎓</span><span>Homework Unlocks</span>
+      </a>
+
+      <div class="mobile-navigation-divider"></div>
+
+      <a class="mobile-navigation-item" href="#">
+        <span class="drawer-icon">⚙</span><span>Account Settings</span>
+      </a>
+      <a class="mobile-navigation-item" href="https://unlocks.sell.app/">
+        <span class="drawer-icon">▤</span><span>Billing</span>
+      </a>
+      <a class="mobile-navigation-item" href="/purchase-history.html">
+        <span class="drawer-icon">◷</span><span>Usage History</span>
+      </a>
+      <a class="mobile-navigation-item" href="/referrals.html">
+        <span class="drawer-icon">♧</span><span>Referrals</span>
+      </a>
+      <a class="mobile-navigation-item" href="/reseller.html">
+        <span class="drawer-icon">♙</span><span>Reseller</span>
+      </a>
+      <a class="mobile-navigation-item" href="/whats-new.html">
+        <span class="drawer-icon">✧</span><span>What's new</span>
+      </a>
+      <a class="mobile-navigation-item" href="/status.html">
+        <span class="drawer-icon">⌁</span><span>System status</span>
+      </a>
+      <a class="mobile-navigation-item" href="/developer-api.html">
+        <span class="drawer-icon">&lt;/&gt;</span><span>Developer API</span>
+      </a>
+
+      <div class="mobile-navigation-divider"></div>
+
+      <a class="mobile-navigation-item" href="mailto:support@plagxdetector.com">
+        <span class="drawer-icon">◎</span><span>Contact support</span>
+      </a>
+      <a class="mobile-navigation-item" href="#">
+        <span class="drawer-icon">ⓘ</span><span>Show tutorial</span>
+      </a>
+    </nav>
+
+    <div class="mobile-navigation-footer">
+      <button class="mobile-signout" id="mobileSignOut" type="button">
+        <span class="drawer-icon">⇥</span><span>Sign Out</span>
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    (() => {
+      const drawer = document.getElementById("mobileNavigation");
+      const backdrop = document.getElementById("mobileDrawerBackdrop");
+      const openButton = document.getElementById("mobileMenuButton");
+      const closeButton = document.getElementById("mobileDrawerClose");
+      const signOutButton = document.getElementById("mobileSignOut");
+      const languagePicker = document.getElementById("languagePicker");
+      const languageHome = document.getElementById("languagePickerHome");
+      const languageContainer = document.getElementById("mobileLanguageContainer");
+      const mobileQuery = window.matchMedia("(max-width: 600px)");
+
+      if (!drawer || !backdrop || !openButton || !closeButton) return;
+
+      // Move the existing language selector into the drawer on mobile.
+      // Restore it to the desktop header on larger screens.
+      function placeLanguagePicker() {
+        if (!languagePicker || !languageHome || !languageContainer) return;
+
+        if (mobileQuery.matches) {
+          languageContainer.appendChild(languagePicker);
+        } else {
+          languageHome.parentNode.insertBefore(languagePicker, languageHome.nextSibling);
+        }
+      }
+
+      placeLanguagePicker();
+
+      if (mobileQuery.addEventListener) {
+        mobileQuery.addEventListener("change", placeLanguagePicker);
+      } else {
+        mobileQuery.addListener(placeLanguagePicker);
+      }
+
+      function openMobileDrawer() {
+        drawer.classList.add("is-open");
+        backdrop.hidden = false;
+        document.body.classList.add("mobile-drawer-open");
+        drawer.setAttribute("aria-hidden", "false");
+        openButton.setAttribute("aria-expanded", "true");
+        if (drawerLanguage && languageLabel) {
+          drawerLanguage.textContent = languageLabel.textContent;
+        }
+      }
+
+      function closeMobileDrawer() {
+        drawer.classList.remove("is-open");
+        backdrop.hidden = true;
+        document.body.classList.remove("mobile-drawer-open");
+        drawer.setAttribute("aria-hidden", "true");
+        openButton.setAttribute("aria-expanded", "false");
+      }
+
+      openButton.addEventListener("click", openMobileDrawer);
+      closeButton.addEventListener("click", closeMobileDrawer);
+      backdrop.addEventListener("click", closeMobileDrawer);
+
+      drawer.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", closeMobileDrawer);
+      });
+
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeMobileDrawer();
+      });
+
+      if (signOutButton) {
+        signOutButton.addEventListener("click", () => {
+          const existingLogout = document.getElementById("profileLogout");
+          if (existingLogout) existingLogout.click();
+        });
+      }
+    })();
+  </script>
+
+  <!-- ================= MAIN DASHBOARD ================= -->
+
+  <main class="page">
+
+    <!-- PAGE LABEL -->
+    <div class="eyebrow">
+      <span></span>
+      DASHBOARD
+    </div>
+
+
+    <!-- WELCOME SECTION -->
+    <div class="welcome-row">
+
+      <div>
+
+        <h1>
+          Welcome back<span id="userName"></span>.
+        </h1>
+
+        <p class="subheading">
+          Your workspace for document checks and writing tools.
+        </p>
+
+      </div>
+
+      <a class="upgrade-link"
+         href="https://unlocks.sell.app/">
+
+        ＋ Need more usage?
+
+      </a>
+
+    </div>
+
+
+    <!-- ================= DASHBOARD GRID ================= -->
+
+    <section class="overview-grid">
+
+
+      <!-- ================= USAGE PANEL ================= -->
+
+      <div class="usage-panel panel">
+
+        <!-- PANEL HEADING -->
+        <div class="section-heading">
+
+          <div>
+
+            <h2>Your Usage</h2>
+
+            <p>
+              Track your available credits and words
+            </p>
+
+          </div>
+
+          <a href="https://unlocks.sell.app/"
+             class="text-link usage-cta">
+
+            <span>♧</span>
+            <span>Need More Usage?</span>
+
+          </a>
+
+        </div>
+
+
+        <!-- TURNITIN USAGE -->
+        <a class="usage-card" href="/dashboard.html">
+
+          <div class="ring" id="turnitinRing">
+
+            <span id="creditRing">0%</span>
+
+          </div>
+
+          <div class="usage-info">
+
+            <div class="service-title">
+
+              <span class="service-symbol blue">
+                ↗
+              </span>
+
+              Turnitin
+
+            </div>
+
+            <p>
+              <strong id="creditCount">0</strong>
+              credits available
+            </p>
+
+            <small id="turnitinUsageText">
+              Purchase credits to track usage
+            </small>
+
+          </div>
+
+          <span class="card-arrow">↗</span>
+
+        </a>
+
+
+        <!-- HUMANIZER USAGE -->
+        <a class="usage-card" href="/humanize">
+
+          <div class="ring purple-ring"
+               id="humanizerRing">
+
+            <span id="humanizerPercentage">0%</span>
+
+          </div>
+
+          <div class="usage-info">
+
+            <div class="service-title">
+
+              <span class="service-symbol purple">
+                <span class="mini-orb">✦</span>
+              </span>
+
+              Humanizer
+
+            </div>
+
+            <p>
+              <strong id="humanizerWordsRemaining">0</strong>
+              words remaining
+            </p>
+
+            <small id="humanizerUsageText">
+              Purchase a package to track usage
+            </small>
+
+          </div>
+
+          <span class="card-arrow">↗</span>
+
+        </a>
+
+
+        <!-- SERVICES -->
+        <div class="services-label">
+          SERVICES
+        </div>
+
+
+        <!-- TURNITIN SERVICE -->
+        <a class="service-link" href="/dashboard.html">
+
+          <span class="service-symbol blue">
+            ↗
+          </span>
+
+          <span>
+            <b>Turnitin Reports</b>
+            <small>
+              Upload documents and view reports
+            </small>
+          </span>
+
+          <span class="external">↗</span>
+
+        </a>
+
+
+        <!-- HUMANIZER SERVICE -->
+        <a class="service-link" href="/humanize">
+
+          <span class="service-symbol purple">
+            ✦
+          </span>
+
+          <span>
+            <b>AI Humanizer</b>
+            <small>
+              Open the text humanizer
+            </small>
+          </span>
+
+          <span class="external">↗</span>
+
+        </a>
+
+      </div>
+
+
+      <!-- ================= RECENT ACTIVITY ================= -->
+
+      <div class="activity-panel panel">
+
+        <!-- ACTIVITY HEADING -->
+        <div class="section-heading activity-heading">
+
+          <div>
+
+            <h2>Recent Activity</h2>
+
+            <p>
+              Your latest Turnitin submissions
+            </p>
+
+          </div>
+
+          <a href="/dashboard.html"
+             class="outline-btn">
+            All reports ↗
+          </a>
+
+        </div>
+
+
+        <!-- ACTIVITY FILTERS -->
+        <div class="tabs"
+             role="tablist"
+             aria-label="Activity filter">
+
+          <button
+            class="tab active"
+            data-filter="all"
+            type="button">
+
+            ◷
+            <span>All</span>
+
+          </button>
+
+          <button
+            class="tab"
+            data-filter="turnitin"
+            type="button">
+
+            <span class="service-symbol blue">
+              ↗
+            </span>
+
+            <span>Turnitin</span>
+
+          </button>
+
+          <button
+            class="tab"
+            data-filter="humanizer"
+            type="button">
+
+            <span class="service-symbol purple">
+              ✦
+            </span>
+
+            <span>Humanizer</span>
+
+          </button>
+
+        </div>
+
+
+        <!-- ACTIVITY LIST -->
+        <div
+          id="activityList"
+          class="activity-list"
+          aria-live="polite">
+
+          <div class="empty-state">
+
+            <div class="empty-icon">
+              ◷
+            </div>
+
+            <b>Loading your activity</b>
+
+            <p>
+              Your recent reports will appear here.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- ACTIVITY FOOTER -->
+        <div class="activity-footer">
+
+          <span id="activityCount">
+            Loading activity…
+          </span>
+
+          <a href="/dashboard.html">
+            Open Turnitin dashboard →
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+      PlagX <span>·</span> Your document workspace
+    </footer>
+
+  </main>
+
+</body>
+</html>

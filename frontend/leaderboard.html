@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Global Leaderboard</title>
+<link rel="stylesheet" href="leaderboard.css">
+</head>
+
+<body>
+
+<!-- 1️⃣ Load Firebase FIRST -->
+<script type="module" src="../firebase-init.js"></script>
+
+<!-- 2️⃣ Then Load Leaderboard Logic -->
+<script type="module" src="leaderboard.js"></script>
+
+<h1>🏆 Global Leaderboard</h1>
+
+<select id="difficultyFilter">
+  <option value="">All</option>
+  <option value="easy">Easy</option>
+  <option value="medium">Medium</option>
+  <option value="hard">Hard</option>
+</select>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Nickname</th>
+      <th>Time</th>
+      <th>Mistakes</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+  <tbody id="leaderboardTable"></tbody>
+</table>
+
+</body>
+</html>

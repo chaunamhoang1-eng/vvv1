@@ -1,0 +1,783 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PlagX – AI Detection & Plagiarism Checker</title>
+
+  <meta name="description" content="Check your documents with PlagX. Get AI detection insights and plagiarism similarity reports for essays, assignments and research papers.">
+  <meta name="keywords" content="PlagX, AI detector, plagiarism checker, AI detection, similarity report">
+  <meta name="author" content="PlagX">
+  <meta name="theme-color" content="#080d1c">
+
+  <link rel="icon" type="image/png" href="https://plagxdetector.com/favicon.png">
+  <link rel="apple-touch-icon" href="https://plagxdetector.com/favicon.png">
+
+  <meta property="og:title" content="PlagX – AI Detection & Plagiarism Checker">
+  <meta property="og:description" content="AI detection insights and plagiarism reports with PlagX.">
+  <meta property="og:image" content="https://plagxdetector.com/og-image.png">
+  <meta property="og:url" content="https://plagxdetector.com">
+  <meta property="og:type" content="website">
+
+  <meta name="twitter:card" content="summary_large_image">
+
+  
+
+
+  <link rel="stylesheet" href="landing.css?v=3">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar" id="siteNavbar">
+  <a href="/" class="logo">
+    <img src="logo.png" alt="PlagX logo">
+    <span>PlagX</span>
+  </a>
+
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="#features">Features</a>
+    <a href="#how-it-works">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+
+  <div class="auth-buttons">
+    <a href="/login.html" class="btn-login">Login</a>
+    <a href="/register.html" class="btn-register">Get Started</a>
+  </div>
+
+  <button class="mobile-menu-trigger" id="mobileMenuTrigger"
+          type="button" aria-label="Open navigation menu"
+          aria-controls="mobileMenu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- MOBILE NAVIGATION OVERLAY -->
+<div class="mobile-menu-backdrop" id="mobileMenuBackdrop"></div>
+
+<aside class="mobile-menu" id="mobileMenu"
+       aria-hidden="true" aria-label="Mobile navigation">
+  <div class="mobile-menu-top">
+    <a href="/" class="mobile-menu-brand">
+      <img src="logo.png" alt="">
+      <span>PlagX</span>
+    </a>
+    <button class="mobile-menu-close" id="mobileMenuClose"
+            type="button" aria-label="Close navigation menu">×</button>
+  </div>
+
+  <nav class="mobile-menu-links" aria-label="Mobile main navigation">
+    
+
+    <a href="#features">Features</a>
+    <a href="#how-it-works">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+
+  <div class="mobile-menu-actions">
+    <a href="/register.html" class="mobile-menu-get-started">Get Started</a>
+    <a href="/login.html" class="mobile-menu-sign-in">Sign In</a>
+  </div>
+</aside>
+
+<!-- SERVICE WORKER -->
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/service-worker.js")
+    .catch(error => console.error("Service worker:", error));
+}
+</script>
+
+<!-- REFERRAL BANNER -->
+<section class="referral-banner" id="referralBanner">
+  <div class="referral-banner-content">
+    <div class="referral-text">
+      <div class="referral-label">🎁 REFERRAL PROGRAM</div>
+      <h2>Invite friends. Earn free PlagX credits.</h2>
+      <p>Share PlagX with your friends and earn rewards when they join.</p>
+    </div>
+
+    <div class="referral-actions">
+      <button class="referral-btn" onclick="openReferrals()">
+        Start earning →
+      </button>
+      <button class="hide-referral" onclick="hideReferralBanner()">
+        Don't show again
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-layout">
+    <div class="hero-copy">
+<div class="hero-badge">
+    ✦ Your document checking workspace
+  </div>
+
+  <h1>
+    Check your documents.<br>
+    <span class="gradient-text">Understand your results.</span>
+  </h1>
+
+  <p class="subtitle">
+    Get AI detection insights and plagiarism similarity reports
+    for your essays, assignments, and research papers with PlagX.
+    Everything you need in one simple workspace.
+  </p>
+
+  <div class="hero-actions">
+    <a href="/register.html" class="primary-btn">
+      Get Started Free →
+    </a>
+    <a href="#how-it-works" class="secondary-btn">
+      See how it works
+    </a>
+  </div>
+
+  <p class="hero-note">
+    Simple document uploads · Personal dashboard · Report access
+  </p>    </div>
+  <!-- PLAGX DUAL REPORT PREVIEW -->
+  <div class="hero-preview plagx-report-preview">
+    <div class="preview-window">
+      <div class="preview-top">
+        <div class="preview-dots"><span></span><span></span><span></span></div>
+        <div class="preview-url"><span class="lock-icon">⌑</span> plagxdetector.com/report</div>
+        <span class="preview-refresh">↻</span>
+      </div>
+
+      <div class="preview-processing" aria-label="Animated report processing preview">
+        <div class="processing-heading">
+          <span class="processing-live-dot"></span>
+          <span class="processing-heading-text">DOCUMENT ANALYSIS</span>
+          <span class="processing-cycle-label">LIVE PREVIEW</span>
+        </div>
+        <div class="processing-steps">
+          <div class="processing-step processing-step-one">
+            <span class="processing-step-number">01</span>
+            <span class="processing-step-label">SUBMITTING TO TURNITIN</span>
+            <span class="processing-step-state"><i></i><b>✓</b></span>
+          </div>
+          <div class="processing-step processing-step-two">
+            <span class="processing-step-number">02</span>
+            <span class="processing-step-label">DOWNLOADING SIMILARITY REPORT</span>
+            <span class="processing-step-state"><i></i><b>✓</b></span>
+          </div>
+          <div class="processing-step processing-step-three">
+            <span class="processing-step-number">03</span>
+            <span class="processing-step-label">GENERATING AI REPORT</span>
+            <span class="processing-step-state"><i></i><b>✓</b></span>
+          </div>
+        </div>
+        <div class="processing-footer">
+          <span class="processing-footer-message">Analysing your document</span>
+          <span class="processing-progress-track"><i></i></span>
+        </div>
+      </div>
+
+      <div class="report-columns">
+        <article class="report-card similarity-card">
+          <div class="report-card-heading">
+            <div><h3>SIMILARITY</h3><p>PLAGIARISM</p></div>
+            <div class="report-score-ring similarity-score"><span>27%</span></div>
+          </div>
+          <div class="paper-window">
+            <div class="paper-page">
+              <h4>Sustainable Computing: Datacentres and Cloud Transformation</h4>
+              <small>Academic assignment · PDF document</small>
+              <hr><h5>Introduction</h5>
+              <i class="paper-line w-98"></i><i class="paper-line w-92"></i><i class="paper-line w-96"></i><i class="paper-line w-75"></i><i class="paper-line w-90"></i>
+              <h5>Sustainable data centres</h5>
+              <i class="paper-line w-98"></i><i class="paper-line w-88"></i><i class="paper-line w-94"></i>
+              <i class="paper-line highlight-blue w-96"></i><i class="paper-line w-90"></i><i class="paper-line w-82"></i>
+            </div>
+            <div class="paper-report">
+              <h5>Similarity overview</h5><strong>27%</strong><small>Overall similarity</small>
+              <div class="paper-result"><b></b><span>Internet sources</span><strong>18%</strong></div>
+              <div class="paper-result"><b></b><span>Publications</span><strong>6%</strong></div>
+              <div class="paper-result"><b></b><span>Student papers</span><strong>3%</strong></div>
+            </div>
+            <div class="paper-scroll"><span></span></div>
+          </div>
+        </article>
+
+        <article class="report-card ai-card">
+          <div class="report-card-heading">
+            <div><h3>AI DETECTION</h3><p>AI CHECK</p></div>
+            <div class="report-score-ring ai-score"><span>33%</span></div>
+          </div>
+          <div class="paper-window">
+            <div class="paper-page">
+              <h4>Sustainable Computing: Datacentres and Cloud Transformation</h4>
+              <small>AI writing analysis · PDF document</small>
+              <hr><h5>Introduction</h5>
+              <i class="paper-line w-98"></i><i class="paper-line w-92"></i><i class="paper-line w-96"></i><i class="paper-line w-75"></i><i class="paper-line w-90"></i>
+              <h5>Cloud transformation</h5>
+              <i class="paper-line w-98"></i><i class="paper-line w-88"></i><i class="paper-line highlight-purple w-94"></i><i class="paper-line w-90"></i><i class="paper-line w-82"></i>
+            </div>
+            <div class="paper-report">
+              <h5>AI writing overview</h5><strong class="ai-purple">33%</strong><small>Likely AI-generated</small>
+              <div class="paper-result purple-result"><b></b><span>AI-generated text</span><strong>33%</strong></div>
+              <div class="paper-result human-result"><b></b><span>Human-written text</span><strong>67%</strong></div>
+            </div>
+            <div class="paper-scroll"><span></span></div>
+          </div>
+        </article>
+      </div>
+      <p class="preview-disclaimer">Illustrative preview — sample scores and report content.</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="trust-strip">
+  <p>One workspace for your document checking needs</p>
+  <div class="trust-items">
+    <span>AI Detection</span>
+    <span>Similarity Reports</span>
+    <span>PDF Reports</span>
+    <span>Easy Dashboard</span>
+    <span>Discord Support</span>
+  </div>
+</section>
+
+<!-- MAIN FEATURES -->
+<section class="section features-showcase" id="features">
+  <div class="features-container">
+
+    <div class="features-text">
+      <div class="section-heading" style="text-align:left;margin:0 0 30px">
+        <div class="eyebrow">PLAGX TOOLKIT</div>
+        <h2>Everything you need to check your documents.</h2>
+        <p>Useful tools and clear reports, all accessible from your PlagX account.</p>
+      </div>
+
+      <div class="feature-item">
+        <div class="icon">🤖</div>
+        <div>
+          <h3>AI Content Report</h3>
+          <p>Review AI detection results and see the reported AI percentage and available text analysis.</p>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="icon">📑</div>
+        <div>
+          <h3>Plagiarism Similarity Report</h3>
+          <p>Review similarity results and available matched-source information in your report.</p>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="icon">📊</div>
+        <div>
+          <h3>Personal Dashboard</h3>
+          <p>Access your credits, submitted documents, report history and completed results.</p>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="icon">💬</div>
+        <div>
+          <h3>Discord Community Support</h3>
+          <p>Connect with the PlagX community for support, announcements and updates.</p>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="icon">🔐</div>
+        <div>
+          <h3>Account-Based Access</h3>
+          <p>Manage your checks and reports through your personal PlagX account.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="features-image">
+      <img
+        src="features-dashboard.png"
+        alt="PlagX dashboard preview"
+        loading="lazy"
+        onerror="this.style.display='none'"
+      >
+    </div>
+
+  </div>
+</section>
+
+<!-- ADDITIONAL FEATURES -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-heading">
+      <div class="eyebrow">WHY PLAGX?</div>
+      <h2>Designed to make document checking simpler.</h2>
+      <p>Spend less time managing different tools and more time reviewing your work.</p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="card-icon">🤖</div>
+        <h3>AI Detection</h3>
+        <p>Access AI detection results and review the analysis provided for your document.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="card-icon">📚</div>
+        <h3>Similarity Checking</h3>
+        <p>Review plagiarism similarity information through your available report.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="card-icon">📄</div>
+        <h3>Report Access</h3>
+        <p>Keep your completed reports accessible from your account dashboard.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="card-icon">⚡</div>
+        <h3>Simple Workflow</h3>
+        <p>Upload your document and follow its processing status from your dashboard.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="card-icon">📱</div>
+        <h3>Mobile Friendly</h3>
+        <p>Use PlagX on desktop, tablet or mobile devices.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="card-icon">💬</div>
+        <h3>Community Support</h3>
+        <p>Reach the PlagX support community through Discord.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-it-works" id="how-it-works">
+  <div class="section-inner">
+    <div class="section-heading">
+      <div class="eyebrow">THREE SIMPLE STEPS</div>
+      <h2>Three simple steps.</h2>
+      <p>Get started with PlagX in a few simple steps.</p>
+    </div>
+
+    <div class="process-track" aria-label="How PlagX works">
+      <div class="process-line" aria-hidden="true"><span></span></div>
+      <article class="process-step">
+        <div class="process-node"><span>↥</span></div>
+        <div class="process-tag">UPLOAD</div>
+        <h3>Paste or Upload</h3>
+        <p>Upload your supported document and submit it securely through your PlagX account.</p>
+      </article>
+      <article class="process-step">
+        <div class="process-node"><span>⚙</span></div>
+        <div class="process-tag">PROCESSING</div>
+        <h3>Instant Processing</h3>
+        <p>Your document is submitted for the selected AI detection and similarity checks.</p>
+      </article>
+      <article class="process-step">
+        <div class="process-node"><span>✓</span></div>
+        <div class="process-tag">COMPLETE</div>
+        <h3>Get Your Results</h3>
+        <p>View available reports, review the results and access them from your dashboard.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-heading">
+      <div class="eyebrow">A SIMPLER WORKFLOW</div>
+      <h2>Keep your document checks organized.</h2>
+      <p>Manage your document checking activity from one place.</p>
+    </div>
+
+    <div class="comparison">
+      <div class="comparison-card">
+        <h3>Without a central workspace</h3>
+        <ul>
+          <li>✕ Different tools to manage</li>
+          <li>✕ Reports scattered across locations</li>
+          <li>✕ Difficult to track previous checks</li>
+          <li>✕ Separate account management</li>
+        </ul>
+      </div>
+
+      <div class="comparison-card highlight">
+        <h3>With PlagX</h3>
+        <ul>
+          <li>✓ One account for your checks</li>
+          <li>✓ Report history in your dashboard</li>
+          <li>✓ Credit balance and order tracking</li>
+          <li>✓ Access to community support</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section pricing" id="pricing">
+  <div class="section-inner">
+    <div class="section-heading">
+      <div class="eyebrow">SIMPLE PRICING</div>
+      <h2>Choose the package that works for you.</h2>
+      <p>Choose a document checking package or a humanizing service.</p>
+    </div>
+
+    <div class="pricing-grid">
+
+      <div class="price-box">
+        <h3>$4</h3>
+        <p>1 AI Detection + Plagiarism Check</p>
+        <div class="price-detail">Individual check</div>
+        <button class="cta" onclick="window.location.href='/login.html'">
+          Buy Now →
+        </button>
+      </div>
+
+      <div class="price-box popular">
+        <span class="popular-label">POPULAR</span>
+        <h3>$12</h3>
+        <p>3 AI Detection + Plagiarism Checks</p>
+        <div class="price-detail">3 document checks</div>
+        <button class="cta" onclick="window.location.href='/login.html'">
+          Buy Now →
+        </button>
+      </div>
+
+      <div class="price-box">
+        <h3>$20</h3>
+        <p>6 AI Detection + Plagiarism Checks</p>
+        <div class="price-detail">6 document checks</div>
+        <button class="cta" onclick="window.location.href='/login.html'">
+          Buy Now →
+        </button>
+      </div>
+
+      <div class="price-box">
+        <h3>$2.50</h3>
+        <p>Humanizing Service</p>
+        <div class="price-detail">Humanizing report</div>
+        <button class="cta" onclick="window.location.href='/login.html'">
+          Buy Now →
+        </button>
+      </div>
+
+    </div>
+
+    <p class="pricing-note">
+      Sign in or create an account to continue with your purchase.
+    </p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="section-inner">
+    <div class="section-heading">
+      <div class="eyebrow">HELP CENTER</div>
+      <h2>Frequently asked questions</h2>
+      <p>Some useful information before getting started with PlagX.</p>
+    </div>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <h3>1. What is PlagX?</h3>
+        <p>PlagX is a document checking platform that provides AI detection and plagiarism similarity checking services.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>2. Which file formats are supported?</h3>
+        <p>PlagX supports PDF, DOCX and TXT uploads, subject to the current upload limits.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>3. Do I need an account?</h3>
+        <p>Yes. You need an account to manage credits, submit documents and access your reports.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>4. How can I access my reports?</h3>
+        <p>After processing is completed, you can access available reports from your dashboard.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>5. How do I purchase credits?</h3>
+        <p>Log in to your PlagX account and select an available package.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>6. Is my document stored permanently?</h3>
+        <p>Please refer to the PlagX privacy policy for information about document storage, retention and deletion.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>7. What if my report is delayed?</h3>
+        <p>Check your dashboard for the latest processing status. You can also contact our support community.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>8. How can I contact support?</h3>
+        <p>Join our Discord server and create a support ticket if you need assistance.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2>Ready to get started with PlagX?</h2>
+  <p>Create your account and manage your document checks from one place.</p>
+
+  <a href="/register.html" class="primary-btn">
+    Create Your Account →
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>© <span id="currentYear"></span> PlagX. All rights reserved.</p>
+
+  <div>
+    <a href="https://discord.gg/w7YyprcUN3" target="_blank" rel="noopener noreferrer">
+      Join our Discord
+    </a>
+  </div>
+</footer>
+
+<!-- DISCORD SUPPORT POPUP -->
+<div id="discordNotice" class="popup-overlay">
+  <div class="popup-box">
+
+    <button class="close-btn" onclick="closeDiscordPopup()">×</button>
+
+    <div class="popup-header">💬 Need Help?</div>
+
+    <p>
+      Join the PlagX Discord community for support, announcements and updates.
+    </p>
+
+    <ul>
+      <li>Get help with your orders</li>
+      <li>Ask questions about your reports</li>
+      <li>Receive product updates</li>
+    </ul>
+
+    <a
+      href="https://discord.gg/w7YyprcUN3"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="discord-btn"
+    >
+      Join Discord
+    </a>
+
+    <div class="no-thanks" onclick="closeDiscordPopup()">
+      No Thanks
+    </div>
+
+  </div>
+</div>
+
+<!-- EXISTING SCRIPTS -->
+<script src="landing.js"></script>
+<script src="script.js"></script>
+
+<!-- SCROLL REVEAL / WORD-BY-WORD TEXT ANIMATION -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) return;
+
+  const revealTargets = document.querySelectorAll(
+    ".section-heading, .feature-card, .process-step, .comparison-card, .price-box, .faq-item, .final-cta > *"
+  );
+
+  revealTargets.forEach((element, index) => {
+    element.classList.add("scroll-reveal");
+    element.style.setProperty("--reveal-delay", `${(index % 4) * 90}ms`);
+  });
+
+  /* Reveal selected headings and supporting copy word by word, like text being written. */
+  const writingTargets = document.querySelectorAll(
+    ".section-heading h2, .section-heading p, .feature-card h3, .feature-card p, .process-step h3, .process-step p, .faq-item h3, .faq-item p, .final-cta h2, .final-cta p"
+  );
+
+  writingTargets.forEach((element) => {
+    if (element.dataset.wordsReady) return;
+    const words = element.textContent.trim().split(/\s+/);
+    element.textContent = "";
+    words.forEach((word, index) => {
+      const span = document.createElement("span");
+      span.className = "write-word";
+      span.textContent = word;
+      span.style.setProperty("--word-index", index);
+      element.appendChild(span);
+      if (index < words.length - 1) element.appendChild(document.createTextNode(" "));
+    });
+    element.dataset.wordsReady = "true";
+  });
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.14, rootMargin: "0px 0px -35px 0px" });
+
+  revealTargets.forEach((element) => observer.observe(element));
+  writingTargets.forEach((element) => observer.observe(element));
+});
+</script>
+
+<!-- ANIMATED REPORT STATUS DEMO -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const preview = document.querySelector(".preview-processing");
+  if (!preview || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const message = preview.querySelector(".processing-footer-message");
+  const messages = [
+    "Submitting document securely",
+    "Checking similarity sources",
+    "Generating AI detection report",
+    "Preparing your reports"
+  ];
+  let index = 0;
+
+  window.setInterval(() => {
+    index = (index + 1) % messages.length;
+    message.textContent = messages[index];
+  }, 2100);
+});
+</script>
+
+<!-- PAGE SCRIPTS -->
+<script>
+document.getElementById("currentYear").textContent =
+  new Date().getFullYear();
+
+/* REFERRAL REDIRECT */
+function openReferrals() {
+  localStorage.setItem("redirectAfterLogin", "/referrals.html");
+  window.location.href = "/login.html";
+}
+
+/* HIDE REFERRAL BANNER */
+function hideReferralBanner() {
+  const banner = document.getElementById("referralBanner");
+
+  if (banner) {
+    banner.style.display = "none";
+  }
+
+  localStorage.setItem("hideReferralBanner", "true");
+}
+
+/* REFERRAL BANNER PREFERENCE */
+document.addEventListener("DOMContentLoaded", () => {
+  if (localStorage.getItem("hideReferralBanner") === "true") {
+    const banner = document.getElementById("referralBanner");
+
+    if (banner) {
+      banner.style.display = "none";
+    }
+  }
+});
+
+/* DISCORD POPUP */
+function closeDiscordPopup() {
+  const popup = document.getElementById("discordNotice");
+
+  if (popup) {
+    popup.style.display = "none";
+  }
+
+  sessionStorage.setItem("hideDiscordPopup", "true");
+}
+
+function openDiscord() {
+  window.open(
+    "",
+    "_blank",
+    "noopener,noreferrer"
+  );
+}
+</script>
+
+
+<!-- PLAGX MOBILE NAVIGATION -->
+<script>
+(() => {
+  const trigger = document.getElementById("mobileMenuTrigger");
+  const closeButton = document.getElementById("mobileMenuClose");
+  const backdrop = document.getElementById("mobileMenuBackdrop");
+  const menu = document.getElementById("mobileMenu");
+  const servicesToggle = document.getElementById("mobileServicesToggle");
+  const servicesSubmenu = document.getElementById("mobileServicesSubmenu");
+
+  if (!trigger || !closeButton || !backdrop || !menu) return;
+
+  function openMobileMenu() {
+    document.body.classList.add("mobile-menu-open");
+    menu.classList.add("is-open");
+    backdrop.classList.add("is-visible");
+    menu.setAttribute("aria-hidden", "false");
+    trigger.setAttribute("aria-expanded", "true");
+  }
+
+  function closeMobileMenu() {
+    document.body.classList.remove("mobile-menu-open");
+    menu.classList.remove("is-open");
+    backdrop.classList.remove("is-visible");
+    menu.setAttribute("aria-hidden", "true");
+    trigger.setAttribute("aria-expanded", "false");
+  }
+
+  trigger.addEventListener("click", openMobileMenu);
+  closeButton.addEventListener("click", closeMobileMenu);
+  backdrop.addEventListener("click", closeMobileMenu);
+
+  menu.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", closeMobileMenu);
+  });
+
+  menu.querySelectorAll('a[href^="/"]').forEach((link) => {
+    link.addEventListener("click", closeMobileMenu);
+  });
+
+  servicesToggle?.addEventListener("click", () => {
+    const expanded = servicesToggle.getAttribute("aria-expanded") === "true";
+    servicesToggle.setAttribute("aria-expanded", String(!expanded));
+    servicesSubmenu?.classList.toggle("is-expanded", !expanded);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMobileMenu();
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 760) closeMobileMenu();
+  });
+})();
+</script>
+
+</body>
+</html>
